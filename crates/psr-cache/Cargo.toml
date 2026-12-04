@@ -1,0 +1,14 @@
+[package]
+name = "psr-cache"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of psr/cache (PSR-6): CacheItemInterface, CacheItemPoolInterface and the two exception interfaces"
+
+[dependencies]
+php-date = { workspace = true }
+php-value = { workspace = true }
+
+[lints]
+workspace = true
