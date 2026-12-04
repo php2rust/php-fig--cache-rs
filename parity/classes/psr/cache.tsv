@@ -1,0 +1,5 @@
+# psr/cache at aa5030cfa5405eccfdcb1083ce040c2cb8d253bf: upstream file	classes	code lines	status	rust files
+src/CacheException.php	CacheException	4	ported	crates/psr-cache/src/lib.rs
+src/CacheItemInterface.php	CacheItemInterface	10	ported	crates/psr-cache/src/lib.rs
+src/CacheItemPoolInterface.php	CacheItemPoolInterface	13	ported	crates/psr-cache/src/lib.rs
+src/InvalidArgumentException.php	InvalidArgumentException	4	ported	crates/psr-cache/src/lib.rs

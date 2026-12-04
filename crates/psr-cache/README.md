@@ -1,0 +1,20 @@
+# PSR-6 cache interfaces
+
+Private workspace crate: a port of `psr/cache` 3.0.0 (`aa5030cf`), as
+installed by symfony/demo. MIT; psr/cache copyright PHP Framework
+Interoperability Group. Unofficial.
+
+| Contract | Source | Evidence |
+|---|---|---|
+| `CacheItemInterface`: `getKey()`, `get()` (a php-value `Value`), `isHit()`, and the chaining setters `set()`, `expiresAt()` (a php2rust-date `DateTimeImmutable` or `None`) and `expiresAfter()` (seconds, a php-value `DateInterval`, or `None`) | `CacheItemInterface.php` | `tests/main.rs` implements it |
+| `CacheItemPoolInterface`: `getItem()`, `getItems()`, `hasItem()`, `clear()`, `deleteItem()`, `deleteItems()`, `save()`, `saveDeferred()`, `commit()`; the key methods err for an illegal key | `CacheItemPoolInterface.php` | `tests/main.rs` implements it |
+| The names of `CacheException` and `InvalidArgumentException`, for implementations' `instanceof` | `CacheException.php`, `InvalidArgumentException.php` | Constants only |
+
+The package has no PHPUnit tests upstream (`parity/psr/cache.tsv` is
+empty). Keys are PHP strings (bytes). A pool names the item type it makes
+(`CacheItemPoolInterface::Item`), so `getItem()` returns that type and
+`save()` takes it; `getItems()` returns the items in the keys' order,
+each carrying its key. The exception interfaces add nothing to
+`\Throwable`, so there is no Rust type for them: a pool returns any shared
+error, and says through its own `instanceof` answer which interface that
+error implements.

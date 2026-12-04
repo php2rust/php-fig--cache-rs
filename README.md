@@ -19,7 +19,7 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [psr/cache](https://github.com/php-fig/cache) 3.0.0. The upstream revision is pinned in `parity/packages.tsv`; each crate's README lists its contract.
+An unofficial Rust port of [psr/cache](https://github.com/php-fig/cache) 3.0.0. The upstream revision is pinned in `parity/packages.tsv`; the [crate README](crates/psr-cache/README.md) lists its contract.
 
 ## Checks
 
