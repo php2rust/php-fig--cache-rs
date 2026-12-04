@@ -3,8 +3,8 @@ members = ["crates/*"]
 resolver = "3"
 
 [workspace.dependencies]
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "47d3b82fc0d0bde713ac90e853d373c3d00f2808" }
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "47d3b82fc0d0bde713ac90e853d373c3d00f2808" }
+php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
