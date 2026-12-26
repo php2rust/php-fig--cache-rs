@@ -74,21 +74,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "php2rust-date"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
-dependencies = [
- "jiff",
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aacad09a6dd8582a031df95c632cc092b045732"
 dependencies = [
  "getrandom",
  "jiff",
+]
+
+[[package]]
+name = "php2rs-php-fig-cache"
+version = "0.1.0+3.0.0"
+dependencies = [
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -119,8 +117,7 @@ dependencies = [
 name = "psr-cache"
 version = "0.1.0"
 dependencies = [
- "php2rust-date",
- "php2rust-value",
+ "php2rs-php-fig-cache",
 ]
 
 [[package]]
