@@ -9,9 +9,10 @@ use std::error::Error;
 use std::fmt;
 use std::sync::{Mutex, MutexGuard};
 
-use php_value::Value;
-use php_value::date_interval::DateInterval;
-use psr_cache::{CacheItemInterface, CacheItemPoolInterface, Throwable, Ttl};
+use php2rs_compatibility_tools::date as php_date;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::date_interval::DateInterval;
+use php2rs_php_fig_cache::{CacheItemInterface, CacheItemPoolInterface, Throwable, Ttl};
 
 #[derive(Clone, Debug)]
 struct Item {

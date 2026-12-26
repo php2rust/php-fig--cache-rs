@@ -1,6 +1,6 @@
 # PSR-6 cache interfaces
 
-Private workspace crate: a port of `psr/cache` 3.0.0 (`aa5030cf`), as
+A port of `psr/cache` 3.0.0 (`aa5030cf`), as
 installed by symfony/demo. MIT; psr/cache copyright PHP Framework
 Interoperability Group. Unofficial.
 

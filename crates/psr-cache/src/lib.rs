@@ -18,9 +18,9 @@
 use std::error::Error;
 use std::sync;
 
-use php_date::DateTimeImmutable;
-use php_value::Value;
-use php_value::date_interval::DateInterval;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::date_interval::DateInterval;
 
 /// `Psr\Cache\CacheItemInterface`.
 pub const CACHE_ITEM_INTERFACE: &str = "Psr\\Cache\\CacheItemInterface";
