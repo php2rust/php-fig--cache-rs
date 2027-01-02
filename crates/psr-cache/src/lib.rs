@@ -1,9 +1,27 @@
-//! Port of psr/cache (PSR-6): CacheItemInterface.php,
-//! CacheItemPoolInterface.php, CacheException.php and
-//! InvalidArgumentException.php.
+//! An unofficial Rust port of [psr/cache](https://github.com/php-fig/cache)
+//! 3.0.0: the PSR-6 cache interfaces as Rust traits.
+//!
+//! ```
+//! use php2rs_compatibility_tools::value::Value;
+//! use php2rs_php_fig_cache::{CacheItemInterface, CacheItemPoolInterface, Throwable, Ttl};
+//!
+//! /// Works with every pool that has the PSR-6 interface.
+//! fn answer(pool: &impl CacheItemPoolInterface) -> Result<Value, Throwable> {
+//!     let mut item = pool.get_item(b"answer")?;
+//!     if !item.is_hit() {
+//!         item.set(Value::from(42)).expires_after(Some(Ttl::Seconds(3600)));
+//!         pool.save(&item);
+//!     }
+//!     Ok(item.get())
+//! }
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/php-fig--cache-rs/blob/main/docs/differences.md
 //!
 //! A key is a PHP string (bytes); a cached value is any PHP value
-//! (`mixed`), a php-value [`Value`]. The two exception interfaces have no
+//! (`mixed`), a [`Value`]. The two exception interfaces have no
 //! methods beyond `\Throwable`'s: an error a pool returns is any shared
 //! Rust error, and an implementation reports which of the two interfaces
 //! it implements through [`CACHE_EXCEPTION`] and [`INVALID_ARGUMENT_EXCEPTION`]
@@ -86,7 +104,7 @@ pub trait CacheItemInterface {
 
     /// `expiresAt($expiration)`: the time the item expires; `None` is the
     /// pool's default. A `DateTime` is passed as the instant it holds
-    /// (`php_date::object::DateTime::get()`); the interface only reads it.
+    /// (`date::object::DateTime::get()` of php2rs-compatibility-tools); the interface only reads it.
     fn expires_at(&mut self, expiration: Option<&DateTimeImmutable>) -> &mut Self;
 
     /// `expiresAfter($time)`: the time from now after which the item

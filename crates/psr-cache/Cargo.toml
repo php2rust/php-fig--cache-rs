@@ -3,14 +3,16 @@ name = "php2rs-php-fig-cache"
 # This crate's own version, then the version of psr/cache it ports.
 version = "0.1.0+3.0.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of psr/cache to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of psr/cache: the PSR-6 cache interfaces as Rust traits. Part of https://php2rust.io. Source: https://github.com/php2rust/php-fig--cache-rs. Original: https://github.com/php-fig/cache"
 repository = "https://github.com/php2rust/php-fig--cache-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "psr", "cache"]
+categories = ["caching"]
 include = ["/src", "/README.md", "/LICENSE*"]
 
 [dependencies]
