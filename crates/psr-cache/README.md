@@ -4,11 +4,39 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# PSR-6 cache interfaces
+# php2rs-php-fig-cache
 
-A port of `psr/cache` 3.0.0 (`aa5030cf`), as
-installed by symfony/demo. MIT; psr/cache copyright PHP Framework
-Interoperability Group. Unofficial.
+An unofficial Rust port of [psr/cache](https://github.com/php-fig/cache)
+3.0.0: the PSR-6 cache interfaces as Rust traits.
+
+[Documentation](https://docs.rs/php2rs-php-fig-cache) ·
+[Source](https://github.com/php2rust/php-fig--cache-rs/tree/main/crates/psr-cache) ·
+[Original PHP package](https://github.com/php-fig/cache)
+
+```toml
+[dependencies]
+php2rs-php-fig-cache = "0.1.0"
+php2rs-compatibility-tools = "0.1.0"
+```
+
+```rust
+use php2rs_compatibility_tools::value::Value;
+use php2rs_php_fig_cache::{CacheItemInterface, CacheItemPoolInterface, Throwable, Ttl};
+
+/// Works with every pool that has the PSR-6 interface.
+fn answer(pool: &impl CacheItemPoolInterface) -> Result<Value, Throwable> {
+    let mut item = pool.get_item(b"answer")?;
+    if !item.is_hit() {
+        item.set(Value::from(42)).expires_after(Some(Ttl::Seconds(3600)));
+        pool.save(&item);
+    }
+    Ok(item.get())
+}
+```
+
+Not affiliated with or endorsed by PHP-FIG (the PHP Framework Interoperability
+Group). MIT, as the original: see LICENSE and LICENSE-UPSTREAM for the
+licenses and copyright notices.
 
 | Contract | Source | Evidence |
 |---|---|---|
